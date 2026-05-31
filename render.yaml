@@ -1,0 +1,25 @@
+services:
+  - name: ai-safety-atlas
+    type: web
+    runtime: static
+    buildCommand: pnpm install && pnpm build
+    staticPublishPath: ./dist
+    # Node version is pinned via the committed .node-version file (24.16.0)
+    envVars:
+      # --- Build-time skips (avoid typst / ElevenLabs / Gemini / R2 deps) ---
+      - key: SKIP_PDF
+        value: "1"
+      - key: SKIP_AUDIO
+        value: "1"
+      # --- Public, non-secret defaults ---
+      - key: PUBLIC_ALGOLIA_INDEX_NAME
+        value: atlas-foreview
+      # --- Secrets: you'll be prompted for these during Blueprint creation ---
+      # GOOGLE_CREDENTIALS_BASE64 = your base64-encoded service-account JSON key
+      - key: GOOGLE_CREDENTIALS_BASE64
+        sync: false
+      # Algolia keys: set real values to enable search, or "placeholder" to skip it
+      - key: PUBLIC_ALGOLIA_APP_ID
+        sync: false
+      - key: PUBLIC_ALGOLIA_SEARCH_KEY
+        sync: false

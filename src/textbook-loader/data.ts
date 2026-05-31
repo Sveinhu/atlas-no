@@ -13,7 +13,7 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
     language: 'en',
     chapters: [
       {
-        docId: '1hWdq25Nw17538nk5aNG1_a8PxfNUhFKfaa9r0H6fRP4',
+        docId: '1CI4EhEdzofL5yeXCg5PkwvB1uRqvAfnUNx79zxQOMvc',
         tabId: 't.0',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: "Jeanne Salle, Charles Martinet, Vincent Corruble, Diego Dorn, Josh Thorsteinson, Jonathan Claybrough, Alejandro Acelas, Jamie Raldua Veuthey, Alexandre Variengien, Léo Dana, Angélina Gentaz, Nicolas Guillard, Leo Karoubi".split(", "),
