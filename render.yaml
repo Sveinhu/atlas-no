@@ -1,9 +1,11 @@
 services:
   - name: ai-safety-atlas
     type: web
-    runtime: static
+    runtime: node
+    plan: free
+    # Build the static site, then serve it via server.mjs behind Basic Auth.
     buildCommand: pnpm install && pnpm build
-    staticPublishPath: ./dist
+    startCommand: node server.mjs
     # Node version is pinned via the committed .node-version file (24.16.0)
     envVars:
       # --- Build-time skips (avoid typst / ElevenLabs / Gemini / R2 deps) ---
@@ -22,4 +24,9 @@ services:
       - key: PUBLIC_ALGOLIA_APP_ID
         sync: false
       - key: PUBLIC_ALGOLIA_SEARCH_KEY
+        sync: false
+      # --- Password protection (HTTP Basic Auth) ---
+      - key: BASIC_AUTH_USER
+        sync: false
+      - key: BASIC_AUTH_PASSWORD
         sync: false
