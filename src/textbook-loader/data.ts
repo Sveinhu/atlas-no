@@ -21,7 +21,7 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         facilitationGuide: "https://docs.google.com/document/d/1L32xCVUCWEsm-x8UZ3GSTgKnmBcC7rJQLLIh9wGLj40/edit?usp=sharing"
       },
       {
-        docId: '1TzouUrIM5SaJ0UJVXzk2SjDHPYaS7ue4tEy-9pHOVj4',
+        docId: '1W96grP8-T7ktNahdb9ndfSHPUR4BDjiY5FNWFlObePM',
         tabId: 't.0',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: 'Jeanne Salle, Charles Martinet, Vincent Corruble, Sebastian Gil, Alejandro Acelas, Evander Hammer, Mo Munem, Mateo Rendon, Kieron Kretschmar, Camille Berger'.split(', '),
@@ -30,7 +30,7 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         facilitationGuide: "https://docs.google.com/document/d/1im_i6e9xEAe-koYlurYdn26n9h7pFX2HksnRfQmWxTQ/edit?usp=sharing"
       },
       {
-        docId: '1vWbtZ4_nXwlGHWHPzvBYG5-__kNfkq5t3-b-pmDd1KI',
+        docId: '1uVIoHQpkIPkfoJGojOiQ2lYEwUwcE80fzJMJ4A5JSFs',
         tabId: 't.2iafmf6rj9gc',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: 'Alexandre Variengien, Jeanne Salle, Charles Martinet, Amaury Lorin, Alejandro Acelas, Evander Hammer, Jessica Wen, Angélina Gentaz, Jonathan Claybrough, Camille Berger, Josh Thorsteinson, Pauliina Laine'.split(', '),
@@ -38,7 +38,7 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         facilitationGuide: 'https://docs.google.com/document/d/1cv0gzwSouDjckYHzV7gYbHPKhJZR6bwbJWgHzEJ604Q/edit?usp=sharing'
       },
       {
-        docId: '16Dk4IRy1NoMSB5K_dKqR8XnwJ2PjX1LofoPGX_35o0k',
+        docId: '1J1Q7YkbQbiCE8ei6MblY_M50w_9sazTCc4E1TwWMNVk',
         tabId: 't.0',
         authors: [AUTHORS.martinet, AUTHORS.markovg, AUTHORS.su, AUTHORS.crsegerie],
         acknowledgements: "Léo Karoubi, Ines Belhadj".split(', '),
@@ -46,7 +46,7 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         lecture: { url: "https://www.youtube.com/watch?v=FSKuDqze9es", status: "outdated" }
       },
       {
-        docId: '165SypJtK-9S3Plot19EViZhjeRptivJELuWvUglQXa0',
+        docId: '1GLVC8Br9ZOJMc19of5ZTX83jj4f-DLQVk6GObbscQkc',
         tabId: 't.0',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: 'Maxime Riché, Martin, Fabien Roger, Jeanne Salle, Camille Berger, Leo Karoubi'.split(', '),
@@ -54,21 +54,21 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         facilitationGuide: "https://docs.google.com/document/d/1T-UU0FBeElX6cvbWYKpVAl3U4ivrQLHA3IdIWqWKuBA/edit?tab=t.0#heading=h.fo57hwsn3del"
       },
       {
-        docId: '1xek7xTWiNI4UWQOPmHBeMgmuRkCx6Yamd-a_5tzrxKg',
+        docId: '1y6J4Tcok7fkB62Tytvm7vQhQhp0IqkY0Aq1_-g68bT4',
         tabId: 't.0',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: "Jeanne Salle, Oscar Heitmann, Ram Rachum, Nicolas Guillard, Camille Berger".split(', '),
         facilitationGuide: "https://docs.google.com/document/d/1JfmzGii5QG6hW8AM5WxzDBVyGc14aLV_Lc_1PkK2ZLc/edit?usp=sharing"
       },
       {
-        docId: '11YpIAKCHaB0yxYVBEkGEdmaC2haxlNRB2ua-dQflO8Y',
+        docId: '1i6spwfldABXyXusYmtXKB_WaAKr_R9wMyEhYlgU778U',
         tabId: 't.0',
         authors: [AUTHORS.markovg],
         acknowledgements: "Charbel-Raphael Segerie, Emanuele Ascani, Jeanne Salle, Oscar Heitmann, Camille Berger, Josh Thorsteinson, Nicolas Guillard".split(', '),
         facilitationGuide: 'https://docs.google.com/document/d/1im_i6e9xEAe-koYlurYdn26n9h7pFX2HksnRfQmWxTQ/edit?tab=t.maf91lgt511f#heading=h.mkm52f849qxn'
       },
       {
-        docId: '1Z5YL7x65G06oy-cUT-h_kTFYlAB7wF4xooXijATbIf0',
+        docId: '1uJKm_gAr6zqskmQeoeuCEmFjp6OHaF6YumuIysH5_HA',
         tabId: 't.0',
         authors: [AUTHORS.markovg, AUTHORS.crsegerie],
         acknowledgements: "Jeanne Salle, Chris Gerrby, Sebastian Gil, Josh Thorsteinson, Nicolas Guillard, Mateusz Bagiński, Yoann Poupart, Clément Dumas, Amaury Lorin, Mateo Rendon, Lucas Eichorn, Bogdan Ionut Cirstea, Gurvan R.".split(', '),
