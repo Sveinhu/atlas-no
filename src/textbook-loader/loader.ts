@@ -78,7 +78,14 @@ export class TextbookLoader {
       "glossary"
     );
 
-    const files = await readdir(glossaryDir);
+    let files: string[];
+    try {
+      files = await readdir(glossaryDir);
+    } catch (err: any) {
+      // No glossary directory for this edition (e.g. a newly added language) — fine.
+      if (err?.code === "ENOENT") return [];
+      throw err;
+    }
     const jsonFiles = files.filter((f) => f.endsWith(".json"));
 
     const entries = await Promise.all(

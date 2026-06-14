@@ -68,9 +68,13 @@ function extractHeadings(nodes: Node[]): { text: string; slug: string }[] {
 export function textbookToRecords(textbook: Textbook): DocSearchRecord[] {
   const records: DocSearchRecord[] = [];
 
+  // Edition key: English keeps the bare version (e.g. "v1"); other languages get a
+  // suffix (e.g. "v1-no"), matching the routing in src/lib/textbooks.ts.
+  const editionKey = textbook.language === 'en' ? textbook.version : `${textbook.version}-${textbook.language}`;
+
   for (const chapter of textbook.chapters) {
     for (const section of chapter.sections) {
-      const baseUrl = `/chapters/${textbook.version}/${chapter.slug}/${section.slug}`;
+      const baseUrl = `/chapters/${editionKey}/${chapter.slug}/${section.slug}`;
       const content = extractSectionText(section.nodes);
       const headings = extractHeadings(section.nodes);
 

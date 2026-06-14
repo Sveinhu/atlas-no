@@ -1,0 +1,70 @@
+---
+import {
+  languageSwitchTargets,
+  languageEntryTargets,
+  type LanguageTarget,
+} from '@/lib/textbooks';
+import type { Textbook, Section } from '@/textbook-loader';
+
+interface Props {
+  /** Current textbook — when provided, the switch maps the active section across languages. */
+  textbook?: Textbook;
+  /** Current section — enables same-chapter/section mapping in the other language. */
+  activeSection?: Section;
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+
+const { textbook, activeSection, variant = 'light', class: className } = Astro.props;
+const isDark = variant === 'dark';
+
+// Display labels for known languages; falls back to the uppercased code.
+const LABELS: Record<string, string> = { en: 'EN', no: 'NO' };
+
+let targets: LanguageTarget[] = [];
+if (textbook) {
+  targets = await languageSwitchTargets(
+    textbook,
+    activeSection
+      ? { chapterNumber: activeSection.chapterNumber, number: activeSection.number }
+      : undefined
+  );
+} else {
+  targets = await languageEntryTargets();
+}
+
+// Only render when there's an actual choice (i.e. a second language exists).
+const show = targets.length > 1;
+---
+
+{show && (
+  <div
+    class:list={[
+      'inline-flex items-center rounded-lg p-0.5 text-sm font-medium',
+      isDark ? 'bg-white/10' : 'bg-gray-100',
+      className,
+    ]}
+    role="group"
+    aria-label="Language"
+  >
+    {targets.map((t) => (
+      <a
+        href={t.url}
+        hreflang={t.language}
+        aria-current={t.current ? 'true' : undefined}
+        class:list={[
+          'px-2.5 py-1 rounded-md transition-colors',
+          t.current
+            ? isDark
+              ? 'bg-white/20 text-white'
+              : 'bg-white text-gray-900 shadow-sm'
+            : isDark
+              ? 'text-white/60 hover:text-white'
+              : 'text-gray-500 hover:text-gray-900',
+        ]}
+      >
+        {LABELS[t.language] ?? t.language.toUpperCase()}
+      </a>
+    ))}
+  </div>
+)}

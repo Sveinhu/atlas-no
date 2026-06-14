@@ -75,5 +75,47 @@ export const TEXTBOOK_EDITIONS: TextbookDefinition[] = [
         facilitationGuide: 'https://docs.google.com/document/d/1DaygDSW0L5dWuJnpSjYPF2XUbW51UoBJsT1cjLYKc2w/edit?usp=sharing'
       }
     ]
+  },
+  {
+    version: 'v1',
+    language: 'no',
+    chapters: [
+      {
+        docId: '12yEx7dJYAcdOO_W0O_9cUho-Jpk78nEvjlYo1rHlZ0M',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      },
+      {
+        docId: '1idA0BRfsoVEd9Hc8hdFmtS7ksv4Q8G1rai9Px_35ugw',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      },
+      {
+        docId: '1IS3OAgKJvNVjroLZXvzznOrOxBjH9M0Ueh0IZrasllk',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      },
+      {
+        docId: '1DBer_vw_JR2RukOMjjltOEklpfvJa4UM2Z6HF6-bx1I',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      },
+      {
+        docId: '173MAqjIr9Xz_IwlMWED3cg0e-dFikPPwOuXmBk5QsNw',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      },
+      {
+        docId: '14VA8H8Brj9g6gKtrE3KX0YZEND5umNwvOWl1GKgjMOc',
+        tabId: 't.0',
+        authors: [AUTHORS.markovg, AUTHORS.crsegerie],
+        acknowledgements: [],
+      }
+    ]
   }
 ]

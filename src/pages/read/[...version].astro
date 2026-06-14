@@ -6,7 +6,7 @@ import GrainOverlay from "@/components/GrainOverlay.astro"
 import { Icon } from 'astro-icon/components'
 import Button from "@/components/Button.astro"
 import { formatReadingTime } from "@/textbook-loader/utils"
-import { getTextbooks, getLatestTextbook } from "@/lib/textbooks";
+import { getEditions, getLatestTextbook, editionKey, sectionPath, chapterPath } from "@/lib/textbooks";
 import { ogImageUrl } from "@/lib/og";
 
 interface Props {
@@ -14,18 +14,18 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const textbooks = await getTextbooks();
+  const editions = await getEditions();
   const paths: { params: { version?: string }; props: { textbook: Textbook } }[] = [];
 
-  for (const textbook of textbooks) {
+  for (const textbook of editions) {
     paths.push({
-      params: { version: textbook.data.version },
+      params: { version: editionKey(textbook.data.version, textbook.data.language) },
       props: { textbook: textbook.data }
     });
   }
 
-  // Default version (no version in URL) - use latest
-  if (textbooks.length > 0) {
+  // Default version (no version in URL) - use latest English edition
+  if (editions.length > 0) {
     const latest = await getLatestTextbook();
     paths.push({
       params: { version: undefined },
@@ -38,7 +38,7 @@ export async function getStaticPaths() {
 
 const { textbook } = Astro.props;
 
-const firstChapterUrl = `/chapters/${textbook.version}/${textbook.chapters[0].slug}/${textbook.chapters[0].sections[0].slug}`;
+const firstChapterUrl = sectionPath(textbook, textbook.chapters[0], textbook.chapters[0].sections[0]);
 ---
 <Default title="Read the Textbook" description="Explore all chapters of the Atlas AI Safety textbook. From capabilities and risks to alignment and governance—self-study at your own pace." noHeader image={ogImageUrl({ title: "Read the Textbook", description: "Explore all chapters of the Atlas AI Safety textbook." })}>
     <!-- Navbar -->
@@ -142,7 +142,7 @@ const firstChapterUrl = `/chapters/${textbook.version}/${textbook.chapters[0].sl
                     {textbook.chapters.map((chapter: Chapter) => {
                         const sections = chapter.sections;
                         if (sections.length === 0) return null;
-                        const chapterUrl = `/chapters/${textbook.version}/${chapter.slug}/${sections[0].slug}/`;
+                        const chapterUrl = sectionPath(textbook, chapter, sections[0]);
                         return (
                             <div class="border-b border-gray-200 last:border-b-0 relative z-10">
                                 <div class="w-full max-w-[40rem] px-6 py-10 lg:px-8 lg:py-12">
@@ -168,7 +168,7 @@ const firstChapterUrl = `/chapters/${textbook.version}/${textbook.chapters[0].sl
                                     <div class="flex flex-col gap-2">
                                         {sections.map(section => (
                                             <a
-                                                href={`/chapters/${textbook.version}/${chapter.slug}/${section.slug}`}
+                                                href={sectionPath(textbook, chapter, section)}
                                                 class="flex items-center justify-between px-4 py-3 bg-white rounded-xl hover:bg-gray-50 transition-colors group"
                                             >
                                                 <div class="flex-1 min-w-0 flex items-center justify-between gap-4">

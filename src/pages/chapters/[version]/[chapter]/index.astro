@@ -1,20 +1,21 @@
 ---
 import type { Chapter } from '@/textbook-loader';
-import { getTextbooks } from "@/lib/textbooks";
+import { getEditions, editionKey } from "@/lib/textbooks";
 
 export async function getStaticPaths() {
-  const textbooks = await getTextbooks();
+  const editions = await getEditions();
   let paths = []
 
-  for (const textbook of textbooks) {
+  for (const textbook of editions) {
+    const key = editionKey(textbook.data.version, textbook.data.language);
     for (const chapter of textbook.data.chapters) {
       paths.push({
         params: {
-          version: textbook.data.version,
+          version: key,
           chapter: chapter.slug,
         },
         props: {
-          version: textbook.data.version,
+          version: key,
           chapter,
         },
       })

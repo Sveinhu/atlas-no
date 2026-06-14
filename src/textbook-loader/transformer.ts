@@ -182,7 +182,10 @@ export class Transformer {
       const styleType = el.paragraph!.paragraphStyle?.namedStyleType || undefined
 
       if (styleType === "TITLE") {
-        let matches = this.getTrimmedString(el).match(/Chapter (?<number>\d+) - (?<title>.+)/)
+        // Chapter title heading, e.g. "Chapter 2 - Risks" (English) or
+        // "Kapittel 2 - Risiko" (Norwegian). The number drives ordering and the
+        // English<->Norwegian language switch mapping, so it must be present.
+        let matches = this.getTrimmedString(el).match(/(?:Chapter|Kapittel) (?<number>\d+) - (?<title>.+)/i)
 
         if (matches && matches.groups) {
           chapter.title = matches.groups.title

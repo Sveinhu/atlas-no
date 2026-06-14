@@ -26,9 +26,17 @@ export function slugify(text: string): string {
   return text
     .toLowerCase()
     .trim()
+    // Transliterate Norwegian/Danish letters (not decomposable via NFD).
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/å/g, "a")
+    // Decompose accented letters (é, ü, ö, …) so the base letter survives; the
+    // separated diacritical marks are then dropped by the [^\w\s-] strip below.
+    .normalize("NFD")
     .replace(/[^\w\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export function getNodeText(node: Node): string {

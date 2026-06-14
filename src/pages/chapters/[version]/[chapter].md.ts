@@ -1,20 +1,21 @@
 import type { APIRoute, GetStaticPaths } from "astro";
-import { getTextbooks } from "@/lib/textbooks";
+import { getEditions, editionKey } from "@/lib/textbooks";
 import { renderChapterToMarkdown } from "@/textbook-loader/renderers/markdown-renderer";
 
 export const getStaticPaths: GetStaticPaths = async () => {
-    const textbooks = await getTextbooks();
+    const editions = await getEditions();
     const paths = [];
 
-    for (const textbook of textbooks) {
+    for (const textbook of editions) {
+        const key = editionKey(textbook.data.version, textbook.data.language);
         for (const chapter of textbook.data.chapters) {
             paths.push({
                 params: {
-                    version: textbook.data.version,
+                    version: key,
                     chapter: chapter.slug,
                 },
                 props: {
-                    version: textbook.data.version,
+                    version: key,
                     chapter,
                 },
             });

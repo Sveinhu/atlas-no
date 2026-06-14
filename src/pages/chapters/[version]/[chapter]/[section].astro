@@ -6,7 +6,8 @@ import type { Chapter, Section, SectionRef } from '@/textbook-loader';
 import type { Textbook } from '@/textbook-loader/loader';
 import { formatReadingTime, resolveResource } from '@/textbook-loader/utils';
 import { Icon } from 'astro-icon/components'
-import { getTextbooks } from "@/lib/textbooks";
+import { getEditions, editionKey } from "@/lib/textbooks";
+import { readerStrings } from "@/lib/i18n";
 import { siteConfig } from "@/config/site";
 import { sectionOgImageUrl } from "@/lib/og";
 
@@ -18,20 +19,21 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-    const textbooks = await getTextbooks();
+    const editions = await getEditions();
     let paths = []
 
-    for (const textbook of textbooks) {
+    for (const textbook of editions) {
+        const key = editionKey(textbook.data.version, textbook.data.language);
         for (const chapter of textbook.data.chapters) {
             for (const section of chapter.sections) {
                 paths.push({
                     params: {
-                        version: textbook.data.version,
+                        version: key,
                         chapter: chapter.slug,
                         section: section.slug,
                     },
                     props: {
-                        version: textbook.data.version,
+                        version: key,
                         chapter,
                         section,
                         textbook: textbook.data,
@@ -46,14 +48,16 @@ export async function getStaticPaths() {
 
 const { version, section, chapter, textbook } = Astro.props;
 
+const L = readerStrings(textbook.language);
+
 let pageDescription = section.number === 1 ? chapter.description : section.description
 
 const ogImage = sectionOgImageUrl({
-    eyebrow: `Chapter ${chapter.number}: ${chapter.title}`,
+    eyebrow: `${L.chapter} ${chapter.number}: ${chapter.title}`,
     title: section.title,
     description: pageDescription,
     audio: !!section.audioLink,
-    edition: `Edition ${version.replace('v', '')}`,
+    edition: `Edition ${textbook.version.replace('v', '')}`,
 });
 
 function getSectionInfo(ref: SectionRef | null) {
@@ -84,7 +88,7 @@ const paper = resolveResource(chapter.meta.paper);
 
     This page: Chapter ${chapter.number}, Section ${section.number} — ${section.title}
     Authors: ${chapter.meta.authors.map(a => a.name).join(', ')}
-    Version: ${version}
+    Version: ${textbook.version}
 
     Machine-readable formats:
       Markdown (this section): ${sectionMarkdownUrl}
@@ -93,14 +97,14 @@ const paper = resolveResource(chapter.meta.paper);
     Append .md to any section or chapter URL to get clean markdown.
     Citation: ${siteConfig.citation}
 -->`} />
-<Reader title={`${section.title} - Chapter ${chapter.number}`} description="" activeSection={section} textbook={textbook} markdownUrl={sectionMarkdownUrl} image={ogImage} breadcrumbs={[
-    { text: `Chapter ${chapter.number}`, url: `/chapters/${version}/${chapter.slug}/${chapter.sections[0].slug}` },
+<Reader title={`${section.title} - ${L.chapter} ${chapter.number}`} description="" activeSection={section} textbook={textbook} markdownUrl={sectionMarkdownUrl} image={ogImage} breadcrumbs={[
+    { text: `${L.chapter} ${chapter.number}`, url: `/chapters/${version}/${chapter.slug}/${chapter.sections[0].slug}` },
     { text: section.title, url: '#' }
 ]}>
 
     <div class="py-12 lg:py-16 px-6 lg:px-16" slot="header">
         <div>
-            <p class="text-base/7 font-semibold text-gray-600">Chapter {chapter.number}: {chapter.title}</p>
+            <p class="text-base/7 font-semibold text-gray-600">{L.chapter} {chapter.number}: {chapter.title}</p>
             <h1 class="mt-2 text-4xl lg:text-5xl font-semibold tracking-tight text-gray-900 text-balance font-display">{section.title}</h1>
             {pageDescription && <p class="mt-6 text-lg font-medium text-pretty text-gray-700">{pageDescription}</p>}
             <ul class="flex flex-wrap gap-x-6 gap-y-2 mt-8">
@@ -112,7 +116,7 @@ const paper = resolveResource(chapter.meta.paper);
                 </li>
                 <li class="flex items-center space-x-1 text-gray-600 text-sm">
                     <span>
-                        Written by {chapter.meta.authors.map(a => a.name).join(', ')}
+                        {L.writtenBy} {chapter.meta.authors.map(a => a.name).join(', ')}
                     </span>
                 </li>
             </ul>
@@ -313,7 +317,7 @@ const paper = resolveResource(chapter.meta.paper);
             {prevInfo && (
             <a href={`/chapters/${version}/${prevInfo.chapter.slug}/${prevInfo.section.slug}`} class="flex items-center gap-1 px-5 text-sm text-gray-600 hover:text-gray-900 transition-colors shrink-0">
                 <Icon name="tabler:chevron-left" class="size-3.5" />
-                <span>Previous</span>
+                <span>{L.previous}</span>
             </a>
             )}
 
@@ -329,7 +333,7 @@ const paper = resolveResource(chapter.meta.paper);
                 </div>
                 <div class="flex items-center px-4 border-l border-white/20 my-2.5">
                     <span class="flex items-center gap-1 text-sm font-medium text-white">
-                        Next
+                        {L.next}
                         <Icon name="tabler:chevron-right" class="size-3.5" />
                     </span>
                 </div>

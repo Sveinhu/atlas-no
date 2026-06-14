@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import Lockup from '@/components/brand/Lockup.astro';
 import VersionSelector from '@/components/VersionSelector.astro';
+import LanguageSwitch from '@/components/LanguageSwitch.astro';
 import SearchTrigger from '@/components/SearchTrigger.astro';
 import { getFirstChapterUrl } from '@/lib/textbooks';
 
@@ -39,7 +40,8 @@ const readUrl = await getFirstChapterUrl();
       <a href="/teach" class:list={["text-sm/6 px-4 py-1.5 rounded-full", isDark ? "text-white hover:bg-white/10" : "text-gray-900 hover:bg-gray-100"]}>Teach</a>
       <a href="/get-certified" class:list={["text-sm/6 px-4 py-1.5 rounded-full", isDark ? "text-white hover:bg-white/10" : "text-gray-900 hover:bg-gray-100"]}>Get certified</a>
     </div>
-    <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:pr-2">
+    <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-3 lg:pr-2">
+      <LanguageSwitch variant={variant} />
       <SearchTrigger class:list={[
         "w-full max-w-xs flex items-center gap-2 px-3 h-9 rounded-full text-sm transition-colors",
         isDark
@@ -64,7 +66,10 @@ const readUrl = await getFirstChapterUrl();
       <a href={readUrl} class="block rounded-lg px-3 py-2 text-base/7 text-gray-900 hover:bg-gray-100">Read</a>
       <a href="/teach" class="block rounded-lg px-3 py-2 text-base/7 text-gray-900 hover:bg-gray-100">Teach</a>
       <a href="/get-certified" class="block rounded-lg px-3 py-2 text-base/7 text-gray-900 hover:bg-gray-100">Get certified</a>
-      <VersionSelector class="mt-2" />
+      <div class="mt-2 flex items-center gap-2 px-3">
+        <VersionSelector />
+        <LanguageSwitch />
+      </div>
     </div>
   </div>
 </header>
